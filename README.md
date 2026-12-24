@@ -17,3 +17,13 @@ The data is synthetic (not real people). It is not uploaded here because of its 
 
 ## Status
 In progress
+
+## Results (days 7 to 10, not used for tuning)
+| Accounts reviewed | Truly laundering | Precision | Times better than random |
+|---|---|---|---|
+| 100 | 6 | 6.0% | 8.2 |
+| 500 | 63 | 12.6% | 17.2 |
+| 1000 | 100 | 10.0% | 13.6 |
+
+Limits: synthetic data, only 10 days, low recall, and very busy
+accounts are left out of cycle detection.
