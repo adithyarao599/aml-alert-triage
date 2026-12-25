@@ -1,0 +1,26 @@
+table Capacity
+	lineageTag: 31eb0820-9441-45b8-862b-39f7d2915098
+
+	measure 'Capacity Value' = SELECTEDVALUE('Capacity'[Capacity], 500)
+		formatString: 0
+		lineageTag: f7e75058-1da1-444b-bda8-64af6bd74fcd
+
+	column Capacity
+		formatString: 0
+		lineageTag: a41a9306-5c07-4c10-9d7c-9a88e3fda406
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Capacity = calculated
+		mode: import
+		source = GENERATESERIES(100, 1000, 100)
+
+	annotation PBI_Id = 86c5c712597f482aafbcc15cb3c9c015
+

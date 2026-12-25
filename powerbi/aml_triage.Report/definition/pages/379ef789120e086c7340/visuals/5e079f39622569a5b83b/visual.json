@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5e079f39622569a5b83b",
+  "position": {
+    "x": 336,
+    "y": 96,
+    "z": 4000,
+    "height": 104,
+    "width": 296,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_alert"
+                    }
+                  },
+                  "Property": "Account Rank"
+                }
+              },
+              "queryRef": "bi_alert.Account Rank",
+              "nativeQueryRef": "Alert Rank",
+              "displayName": "Alert Rank"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "30aebae240966c862b82",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_alert"
+              }
+            },
+            "Property": "Account Rank"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

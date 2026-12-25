@@ -1,0 +1,51 @@
+table dim_rule
+	lineageTag: 536de14d-1b45-4f7f-9c0c-de54c9d7e28e
+
+	column rule_code
+		dataType: string
+		lineageTag: 592a64bd-d876-4f1d-b95e-d27d49dbab61
+		summarizeBy: none
+		sourceColumn: rule_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_name
+		dataType: string
+		lineageTag: fe617c0d-3d99-4c03-a506-1d3d3a19825b
+		summarizeBy: none
+		sourceColumn: rule_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f5ce9ee-7570-453e-ae59-e1bbe46c8d5d
+		summarizeBy: none
+		sourceColumn: weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rule =
+			
+			SWITCH(dim_rule[rule_code],
+			    "CYCLE", "Cycle", "FAN_IN", "Fan-in",
+			    "FAN_OUT", "Fan-out", "PASS", "Pass-through")
+		lineageTag: a3ed06d8-369a-44a2-8473-9274cb2251d4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rule = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_dim_rule = Source{[Schema="mart",Item="dim_rule"]}[Data]
+				in
+				    mart_dim_rule
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

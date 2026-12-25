@@ -1,0 +1,182 @@
+table bi_alert
+	lineageTag: 15b40167-cdb2-4846-891f-47dd8a279576
+
+	measure 'Alerts Reviewed' =
+			
+			VAR k = [Capacity Value]
+			RETURN CALCULATE(COUNTROWS(bi_alert), bi_alert[alert_rank] <= k)
+		formatString: 0
+		lineageTag: 8ac0012e-7fc8-40ec-ab49-a6c66b566f3c
+
+	measure 'True Hits' =
+			
+			VAR k = [Capacity Value]
+			RETURN CALCULATE(COUNTROWS(bi_alert),
+			    bi_alert[alert_rank] <= k, bi_alert[is_truth] = 1)
+		formatString: 0
+		lineageTag: 9e995ddd-dce3-4b37-b13f-88f2c8df4caf
+
+	measure Precision = DIVIDE([True Hits], [Alerts Reviewed])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 95e7be3a-7154-45bf-99b4-c72c2f1ffa61
+
+	measure Recall =
+			DIVIDE([True Hits],
+			    CALCULATE(COUNTROWS(bi_alert), bi_alert[is_truth] = 1))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ab7f9462-c821-4935-9e40-21f627f2dc0b
+
+	measure Lift =
+			DIVIDE([Precision],
+			    DIVIDE(CALCULATE(COUNTROWS(bi_alert), bi_alert[is_truth] = 1),
+			           COUNTROWS(bi_alert)))
+		lineageTag: 275aa400-947b-4856-8390-32afd8641c5e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Random Recall' = DIVIDE([Alerts Reviewed], COUNTROWS(bi_alert))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 43bb8f73-84b4-4856-b680-e7617ab074e5
+
+	measure 'Accounts Flagged' = DISTINCTCOUNT(bi_rule_hit[account_key])
+		formatString: 0
+		lineageTag: 171b7b26-088a-464a-a6ca-cc68fe713f55
+
+	measure 'Recall Curve' =
+			
+			VAR k = MAX(Curve[Reviewed])
+			RETURN DIVIDE(
+			    CALCULATE(COUNTROWS(bi_alert),
+			        bi_alert[alert_rank] <= k, bi_alert[is_truth] = 1),
+			    CALCULATE(COUNTROWS(bi_alert), bi_alert[is_truth] = 1))
+		lineageTag: 6b08edce-4ab2-4f0c-be1a-061eb11967ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Random Curve' = DIVIDE(MAX(Curve[Reviewed]), COUNTROWS(bi_alert))
+		lineageTag: cf8069d4-c015-4481-ae35-357621877f52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lift Label' = FORMAT([Lift], "0.0") & "x"
+		lineageTag: 8b5facb8-4f15-4986-b59b-fae304438579
+
+	measure 'In Queue' = IF(MAX(bi_alert[alert_rank]) <= [Capacity Value], 1, 0)
+		formatString: 0
+		lineageTag: f894cf2f-65bb-468c-bce5-100861347e52
+
+	measure 'Account Score' = MAX(bi_alert[risk_score])
+		formatString: 0
+		lineageTag: 1ab5a246-4f9c-4ded-a7ac-cbc9a13583bb
+
+	measure 'Account Rank' = MAX(bi_alert[alert_rank])
+		formatString: 0
+		lineageTag: 169fdfe6-353f-4fbb-89c7-6a008d4e5860
+
+	measure 'All Alerts' = CALCULATE(COUNTROWS(bi_alert), KEEPFILTERS(bi_alert[risk_score] > 0))
+		formatString: 0
+		lineageTag: d309ea62-8296-4282-9f59-b9ca29aa6479
+
+	measure 'All True' = CALCULATE(SUM(bi_alert[is_truth]), KEEPFILTERS(bi_alert[risk_score] > 0))
+		formatString: 0
+		lineageTag: 271a6d8d-c8c2-4867-b913-144ddcbfa414
+
+	measure 'All Precision' = DIVIDE([All True], [All Alerts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e72efe0f-8e09-4214-9f76-7f873f76c67d
+
+	measure 'Random Precision' = DIVIDE([Precision], [Lift])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f50b567-347a-4889-9485-6afc6faaed41
+
+	column period
+		dataType: string
+		lineageTag: 81a2056d-c871-4723-afd0-163cc020ec81
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: string
+		lineageTag: f10e3dc2-ad2d-4074-9a92-0a692df1b017
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_usd
+		dataType: double
+		lineageTag: 02f2ec4d-cd1e-424e-8c4c-8f8055d72212
+		summarizeBy: sum
+		sourceColumn: volume_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 53411da3-611d-47ba-9346-546724e47bb1
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_truth
+		dataType: int64
+		formatString: 0
+		lineageTag: 766ff0f4-4cb3-4ee3-a623-533a0c79656d
+		summarizeBy: sum
+		sourceColumn: is_truth
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d95745b-e4fd-4122-a8f8-00b7d43b4072
+		summarizeBy: sum
+		sourceColumn: alert_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column rules_hit
+		dataType: string
+		lineageTag: 3d7f3bc5-dbae-4506-9b7f-2a18801932cd
+		summarizeBy: none
+		sourceColumn: rules_hit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Band =
+			
+			IF(bi_alert[risk_score] >= 70, "High",
+			    IF(bi_alert[risk_score] >= 35, "Medium", "Low"))
+		lineageTag: 5921c274-1d3d-48ad-80ff-4b6bf1d32c6c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume USD m' = bi_alert[volume_usd] / 1000000
+		lineageTag: 57c6102a-2181-4664-9991-5c97181785d0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition bi_alert = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_bi_alert = Source{[Schema="mart",Item="bi_alert"]}[Data]
+				in
+				    mart_bi_alert
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

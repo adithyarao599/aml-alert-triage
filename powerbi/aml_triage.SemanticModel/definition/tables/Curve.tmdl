@@ -1,0 +1,18 @@
+table Curve
+	lineageTag: 425786c2-c467-4fa4-bf03-7f01d89ff2a2
+
+	column Reviewed
+		formatString: 0
+		lineageTag: d3d93ec6-f706-4917-b0fd-69290881d4c2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Reviewed]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Curve = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(100, 1000, 100), "Reviewed", [Value])
+
+	annotation PBI_Id = 8b2a99c9c32048b7b2f75309acf1927a
+

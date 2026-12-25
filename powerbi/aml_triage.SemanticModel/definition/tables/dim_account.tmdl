@@ -1,0 +1,49 @@
+table dim_account
+	lineageTag: 2f8e32de-8a5e-4339-b523-0eb43f135db4
+
+	column account_key
+		dataType: string
+		lineageTag: d42b0657-fa84-4739-81fc-cc7a56d705fb
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: b48feeb3-2094-4118-9f05-c932c953f9bc
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_name
+		dataType: string
+		lineageTag: 6a5d5dae-d028-489d-9731-e13fa2d5a673
+		summarizeBy: none
+		sourceColumn: entity_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column investigator_id
+		dataType: int64
+		formatString: 0
+		lineageTag: df6b12f9-af69-472c-8630-699b89bf25e6
+		summarizeBy: none
+		sourceColumn: investigator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_dim_account = Source{[Schema="mart",Item="dim_account"]}[Data]
+				in
+				    mart_dim_account
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

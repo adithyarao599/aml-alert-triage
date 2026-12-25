@@ -1,0 +1,75 @@
+table bi_rule_hit
+	lineageTag: 04453bce-1ada-40cb-b9f2-c18b23bf39ec
+
+	measure 'Rule Accounts' = DISTINCTCOUNT(bi_rule_hit[account_key])
+		formatString: 0
+		lineageTag: 3b9cc276-e513-4a18-909a-9e4b86a59ee0
+
+	measure 'Rule True Hits' =
+			
+			CALCULATE(
+			    COUNTROWS(bi_alert),
+			    bi_alert[is_truth] = 1,
+			    bi_alert[period] = "test",
+			    TREATAS(VALUES(bi_rule_hit[account_key]), bi_alert[account_key])
+			)
+		formatString: 0
+		lineageTag: 0b9cc505-7811-44c1-9f0a-5440fd22abe2
+
+	measure 'Rule Precision' = DIVIDE([Rule True Hits], [Rule Accounts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 50dccb78-18f8-40b3-956a-d6be3b737067
+
+	column account_key
+		dataType: string
+		lineageTag: e66fb8f1-e8f1-4250-ad48-8a2ad3117760
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c00ead4a-a37e-4d5a-9335-91a8c84df2d8
+		summarizeBy: none
+		sourceColumn: txn_date
+
+		variation Variation
+			isDefault
+			relationship: ae5df99b-70ed-43c8-b2d7-d8051d04ce7b
+			defaultHierarchy: LocalDateTable_4ba59c84-49b6-4b00-ac47-c930ef97ae34.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rule_code
+		dataType: string
+		lineageTag: 38b92dc0-e9fc-4ed1-9987-d195028cc864
+		summarizeBy: none
+		sourceColumn: rule_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: c0d6898e-4b4f-4a56-9aff-83756d82889c
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bi_rule_hit = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_bi_rule_hit = Source{[Schema="mart",Item="bi_rule_hit"]}[Data]
+				in
+				    mart_bi_rule_hit
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

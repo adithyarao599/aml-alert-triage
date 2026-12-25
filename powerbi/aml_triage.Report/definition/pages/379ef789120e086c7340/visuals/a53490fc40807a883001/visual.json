@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a53490fc40807a883001",
+  "position": {
+    "x": 960,
+    "y": 96,
+    "z": 6000,
+    "height": 104,
+    "width": 296,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_account_day"
+                    }
+                  },
+                  "Property": "Money Out m"
+                }
+              },
+              "queryRef": "bi_account_day.Money Out m",
+              "nativeQueryRef": "Money out, 1–10 Sep (USD m)",
+              "displayName": "Money out, 1–10 Sep (USD m)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0633aab10430d0c09b1d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_account_day"
+              }
+            },
+            "Property": "Money Out m"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

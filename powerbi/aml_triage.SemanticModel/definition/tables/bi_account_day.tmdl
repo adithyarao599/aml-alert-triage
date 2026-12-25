@@ -1,0 +1,106 @@
+table bi_account_day
+	lineageTag: d5a0c885-da8f-4a4b-845a-f08666f19aaf
+
+	measure 'Money In m' = SUM(bi_account_day[in_usd]) / 1000000
+		lineageTag: d76474d7-5e8e-446b-94fd-a13840732e93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Money Out m' = SUM(bi_account_day[out_usd]) / 1000000
+		lineageTag: 12bfd0ce-b2a0-4dfb-953e-02252f428a81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_key
+		dataType: string
+		lineageTag: 7718d4ee-aff5-4c26-bc33-9a02cbb51bb8
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 426376a9-ffee-4ffd-88b2-9f98e8ebd0ec
+		summarizeBy: none
+		sourceColumn: txn_date
+
+		variation Variation
+			isDefault
+			relationship: 7d2c7825-49e0-4843-9fe6-1ccae83a4946
+			defaultHierarchy: LocalDateTable_1e6abb85-d0f3-48f5-8cef-0aa343a54d7b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column out_txns
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ad4ff1d-8a5e-44f6-b504-c9b80016eb79
+		summarizeBy: sum
+		sourceColumn: out_txns
+
+		annotation SummarizationSetBy = Automatic
+
+	column out_partners
+		dataType: int64
+		formatString: 0
+		lineageTag: d278f06a-ea3e-4473-9a4c-ebc78ac342c6
+		summarizeBy: sum
+		sourceColumn: out_partners
+
+		annotation SummarizationSetBy = Automatic
+
+	column out_usd
+		dataType: double
+		lineageTag: db099343-efe8-41ef-b4a2-1e8572091f7f
+		summarizeBy: sum
+		sourceColumn: out_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column in_txns
+		dataType: int64
+		formatString: 0
+		lineageTag: b54da946-7056-4d51-b03d-d69bba1e4481
+		summarizeBy: sum
+		sourceColumn: in_txns
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_partners
+		dataType: int64
+		formatString: 0
+		lineageTag: e6ab4354-ed9b-4a97-a6a7-1df44eba845b
+		summarizeBy: sum
+		sourceColumn: in_partners
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_usd
+		dataType: double
+		lineageTag: 5f5eada7-ca79-4404-b22b-d496428f0c31
+		summarizeBy: sum
+		sourceColumn: in_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition bi_account_day = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_bi_account_day = Source{[Schema="mart",Item="bi_account_day"]}[Data]
+				in
+				    mart_bi_account_day
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
