@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b94c1d71917c191eccd0",
+  "position": {
+    "x": 648,
+    "y": 96,
+    "z": 5000,
+    "height": 104,
+    "width": 296,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_account_day"
+                    }
+                  },
+                  "Property": "Money In m"
+                }
+              },
+              "queryRef": "bi_account_day.Money In m",
+              "nativeQueryRef": "Money in, 1–10 Sep (USD m)",
+              "displayName": "Money in, 1–10 Sep (USD m)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "bi_account_day.Money In m"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e70d3150dbcb7bd39e00",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_account_day"
+              }
+            },
+            "Property": "Money In m"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "783d50965e17970904ce",
+  "position": {
+    "x": 24,
+    "y": 312,
+    "z": 8000,
+    "height": 384,
+    "width": 808,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_account_day"
+                    }
+                  },
+                  "Property": "txn_date"
+                }
+              },
+              "queryRef": "bi_account_day.txn_date",
+              "nativeQueryRef": "txn_date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_account_day"
+                    }
+                  },
+                  "Property": "Money In m"
+                }
+              },
+              "queryRef": "bi_account_day.Money In m",
+              "nativeQueryRef": "In",
+              "displayName": "In"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi_account_day"
+                    }
+                  },
+                  "Property": "Money Out m"
+                }
+              },
+              "queryRef": "bi_account_day.Money Out m",
+              "nativeQueryRef": "Out",
+              "displayName": "Out"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi_account_day"
+                  }
+                },
+                "Property": "txn_date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopRight'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Money in and out by day'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d974be72480b885e1337",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_account_day"
+              }
+            },
+            "Property": "txn_date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "64e994b5dd5e5a07a2ed",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_account_day"
+              }
+            },
+            "Property": "Money In m"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d7cd5c4e0ea09642d53",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "bi_account_day"
+              }
+            },
+            "Property": "Money Out m"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

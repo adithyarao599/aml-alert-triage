@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "AML6425881641194651.json",
+      "name": "AML3645593385504572.json",
       "reportVersionAtImport": {
         "visual": "2.16.0",
         "report": "3.5.0",
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "AML6425881641194651.json",
-          "path": "AML6425881641194651.json",
+          "name": "AML3645593385504572.json",
+          "path": "AML3645593385504572.json",
           "type": "CustomTheme"
         }
       ]

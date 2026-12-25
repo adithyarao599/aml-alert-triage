@@ -1,6 +1,16 @@
 table bi_account_day
 	lineageTag: d5a0c885-da8f-4a4b-845a-f08666f19aaf
 
+	measure 'Money In m' = SUM(bi_account_day[in_usd]) / 1000000
+		lineageTag: d76474d7-5e8e-446b-94fd-a13840732e93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Money Out m' = SUM(bi_account_day[out_usd]) / 1000000
+		lineageTag: 12bfd0ce-b2a0-4dfb-953e-02252f428a81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column account_key
 		dataType: string
 		lineageTag: 7718d4ee-aff5-4c26-bc33-9a02cbb51bb8
