@@ -1,0 +1,7 @@
+role Investigator
+	modelPermission: read
+
+	tablePermission dim_investigator = [email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = f3a96fe6211b409bbee3fd8cab5f3d6a
+

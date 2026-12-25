@@ -1,0 +1,5 @@
+role Manager
+	modelPermission: read
+
+	annotation PBI_Id = 9660365748bd4ce78a2f77cb8115000f
+

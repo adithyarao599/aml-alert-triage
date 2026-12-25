@@ -25,5 +25,8 @@ ref table dim_rule
 ref table Capacity
 ref table Curve
 
+ref role Manager
+ref role Investigator
+
 ref cultureInfo en-US
 
