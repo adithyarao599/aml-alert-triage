@@ -1,0 +1,56 @@
+table bi_rule_hit
+	lineageTag: 04453bce-1ada-40cb-b9f2-c18b23bf39ec
+
+	column account_key
+		dataType: string
+		lineageTag: e66fb8f1-e8f1-4250-ad48-8a2ad3117760
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c00ead4a-a37e-4d5a-9335-91a8c84df2d8
+		summarizeBy: none
+		sourceColumn: txn_date
+
+		variation Variation
+			isDefault
+			relationship: ae5df99b-70ed-43c8-b2d7-d8051d04ce7b
+			defaultHierarchy: LocalDateTable_4ba59c84-49b6-4b00-ac47-c930ef97ae34.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rule_code
+		dataType: string
+		lineageTag: 38b92dc0-e9fc-4ed1-9987-d195028cc864
+		summarizeBy: none
+		sourceColumn: rule_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: c0d6898e-4b4f-4a56-9aff-83756d82889c
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bi_rule_hit = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_bi_rule_hit = Source{[Schema="mart",Item="bi_rule_hit"]}[Data]
+				in
+				    mart_bi_rule_hit
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

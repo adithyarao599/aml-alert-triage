@@ -1,0 +1,41 @@
+table dim_investigator
+	lineageTag: 393a3f29-1436-470c-84f7-562c460efb10
+
+	column investigator_id
+		dataType: int64
+		formatString: 0
+		lineageTag: acaa4cd1-f097-4ac9-b1e5-877ba642cfcc
+		summarizeBy: none
+		sourceColumn: investigator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 912948d0-4634-4818-ae9e-f8198700df54
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 76e608da-318b-4f5f-a945-dde419fc547b
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_investigator = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml"),
+				    mart_dim_investigator = Source{[Schema="mart",Item="dim_investigator"]}[Data]
+				in
+				    mart_dim_investigator
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

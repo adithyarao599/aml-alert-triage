@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bi_alert","bi_rule_hit","bi_account_day","dim_account","dim_investigator","dim_rule"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table bi_alert
+ref table bi_rule_hit
+ref table DateTableTemplate_9d23afea-ea35-4f42-85e4-2d4daea4663b
+ref table LocalDateTable_4ba59c84-49b6-4b00-ac47-c930ef97ae34
+ref table bi_account_day
+ref table LocalDateTable_1e6abb85-d0f3-48f5-8cef-0aa343a54d7b
+ref table dim_account
+ref table dim_investigator
+ref table dim_rule
+ref table Capacity
+ref table Curve
+
+ref cultureInfo en-US
+

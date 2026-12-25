@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "aml_triage"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b244669a-5bc1-45f5-b72f-50cce348f9f5"
+  }
+}

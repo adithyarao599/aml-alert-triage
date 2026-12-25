@@ -1,0 +1,30 @@
+relationship ae5df99b-70ed-43c8-b2d7-d8051d04ce7b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bi_rule_hit.txn_date
+	toColumn: LocalDateTable_4ba59c84-49b6-4b00-ac47-c930ef97ae34.Date
+
+relationship 7d2c7825-49e0-4843-9fe6-1ccae83a4946
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bi_account_day.txn_date
+	toColumn: LocalDateTable_1e6abb85-d0f3-48f5-8cef-0aa343a54d7b.Date
+
+relationship AutoDetected_88abe651-fae8-44ec-9ca2-bdadbd39428a
+	fromColumn: bi_alert.account_key
+	toColumn: dim_account.account_key
+
+relationship AutoDetected_d22e638f-51f3-4892-aabb-01bffd67efc2
+	fromColumn: bi_rule_hit.account_key
+	toColumn: dim_account.account_key
+
+relationship AutoDetected_2ff0f1c2-27b7-496b-b876-a2ab02830c98
+	fromColumn: bi_account_day.account_key
+	toColumn: dim_account.account_key
+
+relationship AutoDetected_7011cef7-981c-4133-b3a2-c252f46975ec
+	fromColumn: bi_rule_hit.rule_code
+	toColumn: dim_rule.rule_code
+
+relationship AutoDetected_d4dc22bb-da32-4abc-85e2-4d19d5952b90
+	fromColumn: dim_account.investigator_id
+	toColumn: dim_investigator.investigator_id
+

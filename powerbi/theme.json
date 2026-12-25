@@ -1,0 +1,7 @@
+{
+  "name": "AML",
+  "dataColors": ["#2F6DB5", "#C0392B", "#8A94A6", "#13233F"],
+  "foreground": "#13233F",
+  "background": "#FFFFFF",
+  "tableAccent": "#13233F"
+}
