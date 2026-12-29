@@ -15,7 +15,7 @@ PostgreSQL, Power BI, Git and GitHub
 ## How it works
 | Rule | Flags an account when | Weight |
 |---|---|---|
-| Cycle | money returns to it within 4 steps and 2 days (very busy accounts skipped) | 36 |
+| Cycle | money returns to it within 4 steps, each within 2 days of the one before (very busy accounts skipped) | 36 |
 | Fan-in | it receives from 10 or more accounts in a day | 35 |
 | Fan-out | it sends to 10 or more accounts in a day | 15 |
 | Pass-through | it receives over $10,000 and sends out 90-110% of it the same day | 14 |
@@ -53,5 +53,8 @@ and the Manager role shows all. Investigator names and emails are made up.
 ## How to run
 1. Download `HI-Small_Trans.csv` and `HI-Small_accounts.csv` into `data/`.
 2. Create a PostgreSQL database named `aml`.
-3. From the project folder, run the scripts in `sql/` in number order.
+3. From the project folder, run the scripts in `sql/` in number order using psql, for example `psql -U postgres -d aml -f sql/01_create_raw.sql`.
 4. Open `powerbi/aml_triage.pbip` and refresh.
+
+## AI assistance
+I have used Claude to plan and review the project with help in coding as well.
